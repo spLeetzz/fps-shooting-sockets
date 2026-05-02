@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Probably How Shooting Games Work</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #000000;
+        color: #b0b0b0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        font-size: 1.15rem;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .page {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 6rem 3rem 10rem;
+      }
+
+      .top-bar {
+        display: none;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 4vw, 3.5rem);
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        margin-bottom: 5rem;
+      }
+
+      h2 {
+        display: none;
+      }
+
+      p {
+        margin-bottom: 1.8rem;
+        color: #b8b8b8;
+      }
+
+      .callout {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.35;
+        margin: 3rem 0;
+        padding: 0 0 0 2rem;
+        border-left: 3px solid #ffffff;
+      }
+
+      .net {
+        margin: 2.5rem 0;
+        padding: 2rem 2.5rem;
+        background: #0a0a0a;
+        border: 1px solid #1c1c1c;
+        border-radius: 4px;
+      }
+
+      .net-line {
+        font-family:
+          "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+          monospace;
+        font-size: 0.95rem;
+        color: #777;
+        line-height: 1.8;
+        padding: 0.2rem 0;
+      }
+
+      .event-log {
+        margin: 2.5rem 0;
+        padding: 2rem 2.5rem;
+        background: #0a0a0a;
+        border: 1px solid #1c1c1c;
+        border-radius: 4px;
+      }
+
+      .event-log .net-line {
+        color: #555;
+      }
+
+      .event-log .net-line.finish {
+        color: #cccccc;
+      }
+
+      .event-line-note {
+        font-size: 0.8rem;
+        color: #444;
+        margin-left: 0.6rem;
+        font-family:
+          "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier,
+          monospace;
+      }
+
+      .question {
+        font-weight: 700;
+        color: #ffffff;
+        font-size: 1.25rem;
+        margin: 3rem 0 1rem;
+      }
+
+      .br {
+        display: block;
+        height: 1px;
+        background: #161616;
+        margin: 3.5rem 0;
+      }
+
+      .finale {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        margin-top: 5rem;
+      }
+
+      @media (max-width: 700px) {
+        body {
+          font-size: 1.15rem;
+        }
+        .page {
+          padding: 4rem 1.8rem 8rem;
+        }
+        .callout {
+          font-size: 1.25rem;
+          padding-left: 1.2rem;
+        }
+        .net,
+        .event-log {
+          padding: 1.5rem 1.5rem;
+        }
+        h1 {
+          margin-bottom: 3.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>
+        Probably How <br />
+        Shooting Games Work
+      </h1>
+
+      <p>You fire at someone and it transfers</p>
+
+      <div class="net">
+        <div class="net-line">Your location (x,y,z)</div>
+        <div class="net-line">Crosshair location (x,y)</div>
+        <div class="net-line">Gun, ammo, health</div>
+      </div>
+
+      <p>
+        Eyes only see left right up down. We live in a 3d world with 2d eyes 👀.
+      </p>
+
+      <p>
+        It reaches game office, it calculates what if I fire from here to there
+      </p>
+
+      <p>Every gun has bullet drop</p>
+
+      <p class="callout">
+        But, how it knows this bullet will hit if I am jumping
+      </p>
+
+      <p>
+        Now, this is crazy but<br />
+        Game sends actions like what you're doing<br />
+        Moving, firing, jumping, reloading every 20 milliseconds
+      </p>
+
+      <p>^^ For all players, including your opponent</p>
+
+      <p>
+        It is so fast that everytime you fire smg, it probably sends one bullet
+        at a time
+      </p>
+
+      <p class="callout">
+        Communication to game office 1000s kilometre away is faster than SMG
+        fire rate
+      </p>
+
+      <p>
+        The game has events of all players at near real time. It knows every
+        players location, his action at real time.
+      </p>
+
+      <p>With you sharing events to game, the game also sends events to you</p>
+
+      <p>Not only you but all players in lobby, this is also fast af</p>
+
+      <p>
+        It includes other players location, what action that player is doing,
+        utilities around you, vehicles, more
+      </p>
+
+      <span class="br"></span>
+
+      <p>If you think, when players send game data, it is small</p>
+
+      <div class="net">
+        <div class="net-line">"i did an emote make me dance"</div>
+      </div>
+
+      <p class="callout">
+        But when server sends, it's large, it includes everyone dancing,
+        jumping, walking, firing around you
+      </p>
+
+      <p>
+        And is this why, we have a Render Area, only a specific area renders to
+        you
+      </p>
+
+      <p>You receive data for only the players within your render area</p>
+
+      <p>
+        Your phone knows where each player is now and what is he doing<br />
+        Now your phone renders what should be displayed on your screen
+      </p>
+
+      <p>Again this is this fast, it feels smooth like what</p>
+
+      <p class="callout">Wait, is this why frame rates matter</p>
+
+      <p>
+        Speed at which your device can display what someone is actually doing
+        now
+      </p>
+
+      <p>
+        If my FPS is low, my rendering will take time and his real time location
+        will be different than what I see.
+      </p>
+
+      <p class="callout">
+        Now why i go back to lobby when i fired whole magazine on him
+      </p>
+
+      <p>
+        At first, we can agree the conversation to game office should be slower
+        than on device communication
+      </p>
+
+      <p>
+        On device communication just means displaying/rendering what you're
+        doing
+      </p>
+
+      <p>
+        Your chip is not even centimetre away from your phone and that office is
+        kilometres away
+      </p>
+
+      <span class="br"></span>
+
+      <p>
+        It feels smooth to walk in low ping, it's happening on device, you fired
+        bullets, your device displayed instantly
+      </p>
+
+      <p>But server recieves data from you late and maybe recieves it slow</p>
+
+      <p>
+        Even tho you should have been alive, it recieved data from your opponent
+        first
+      </p>
+
+      <p>
+        And when game office sent your phone data, it was like Go back to Lobby
+      </p>
+
+      <p>
+        It's also a thing to think what if two people are firing at one guy, how
+        in real time his health is calculated and is determined who gets the
+        finish
+      </p>
+
+      <p>Every health operation per player is done sequentially</p>
+
+      <div class="event-log">
+        <div class="net-line">Player X fired Player 1</div>
+        <div class="net-line">Player 1 healed</div>
+        <div class="net-line">Player 1 fired Player X</div>
+        <div class="net-line">Player 2 fired Player X</div>
+        <div class="net-line">Player 2 fired Player X</div>
+        <div class="net-line">Player X fired Player 1</div>
+        <div class="net-line finish">
+          Player 1 fired Player X
+          <span class="event-line-note">(Got finish, he is done)</span>
+        </div>
+        <div class="net-line">
+          Player X fired Player 1
+          <span class="event-line-note">(Not counted)</span>
+        </div>
+      </div>
+
+      <p>
+        In which ever sequence health is 0 or less next server event will have
+        additional info that this player was eliminated with this guy.
+      </p>
+
+      <p>
+        Just thinking about it, we can think why there are certain hacks in this
+        game
+      </p>
+
+      <span class="br"></span>
+
+      <p class="question">Why there is no hack to increase bullet drop?</p>
+      <p>
+        SMG can never fire more than its range, Gun data can not be edited, it
+        stays on server
+      </p>
+
+      <p class="question">Why you can see through wall but not fire?</p>
+      <p>
+        Wall data can not be edited, lives in server<br />
+        You receive all players location anyway, you just render them
+        differently, color them or add a line
+      </p>
+
+      <p class="question">Why aim assist works?</p>
+      <p>
+        You already have each player's location and you control what you send to
+        server
+      </p>
+
+      <p>
+        I fired in direction this to him. They just add a script to check if
+        wherever I fired, when you send fire data to server, change my firing
+        crosshair to where nearest opponent is
+      </p>
+
+      <p>Aimbot also works only for limited range, maybe 5 metre</p>
+
+      <span class="br"></span>
+
+      <p>
+        If you think, they can edit requests anyway<br />
+        Players can also send a data like i fired a player 180° from where my
+        crosshair is but server will detect it's not possible
+      </p>
+
+      <p style="margin-top: 5rem; color: #888">
+        The only thing fascinating me was speed
+      </p>
+
+      <p class="finale">We are already in a world<br />as quick as flash</p>
+    </div>
+  </body>
+</html>
